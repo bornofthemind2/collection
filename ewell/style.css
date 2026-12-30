@@ -1,0 +1,86 @@
+/* Impact and Trebuchet: the two fonts every 2000s meme was made with. */
+:root {
+  --sky: #b9def2;
+  --card: #f6fbfe;
+  --ink: #17203a;
+  --muted: #4a5775;
+  --well: #202b47;
+  --stone: #7d8aa6;
+  --grass: #3f8f45;
+  --bucket: #c9382a;
+  --display: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--sky); color: var(--ink); font: 16px/1.45 "Trebuchet MS", "Segoe UI", sans-serif; }
+p, h1, h2, h3, dl, ul { margin: 0; padding: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--bucket); outline-offset: 2px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 24px; max-width: 1320px; margin: auto; }
+h1 { font: 400 34px/1 var(--display); letter-spacing: .02em; }
+.price { margin-right: auto; font-size: 18px; }
+#price { font: 400 34px/1 var(--display); margin-right: 8px; }
+
+.pick { display: inline-flex; gap: 4px; padding: 4px; background: #9fcbe3; border-radius: 10px; }
+.pick button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: none; }
+.pick button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.wide { display: flex; margin-bottom: 12px; }
+.wide button { flex: 1; min-height: 40px; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; max-width: 1320px; margin: auto; padding: 0 24px 40px; align-items: start; }
+
+.well { position: relative; height: clamp(440px, 68vh, 680px); background: var(--well); border: solid var(--stone); border-width: 0 18px 18px; border-top: 16px solid var(--grass); border-radius: 6px 6px 22px 22px; overflow: hidden; }
+#chart { display: block; width: 100%; height: 100%; }
+#chart text { fill: #c9d3ea; font-size: 13px; }
+#bucket { transition: transform .9s cubic-bezier(.3, 1.4, .5, 1); }
+.meme { position: absolute; left: 12px; right: 12px; text-align: center; pointer-events: none; font: 400 clamp(24px, 3.7vw, 46px)/1.05 var(--display); color: #fff; text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 3px 0 #000, 0 -3px 0 #000; }
+.top { top: 14px; }
+.bottom { bottom: 14px; }
+#tip { position: absolute; top: 0; left: 0; padding: 6px 10px; border-radius: 6px; background: #fff; font-size: 14px; pointer-events: none; white-space: nowrap; }
+#feed { margin: 10px 0 4px; font-size: 14px; color: var(--muted); }
+#feed.bad { color: #8e1d12; font-weight: 700; }
+details { font-size: 14px; }
+summary { cursor: pointer; padding: 4px 0; }
+.scroll { max-height: 260px; overflow: auto; background: var(--card); border-radius: 8px; padding: 8px 14px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 0; }
+th:last-child, td:last-child { text-align: right; }
+
+.right { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.right > * { background: var(--card); border-radius: 14px; padding: 18px; }
+label { display: block; font-size: 14px; margin-bottom: 4px; }
+.amount { display: flex; gap: 8px; }
+.amount input { flex: 1; min-width: 0; height: 48px; padding: 0 12px; font-size: 20px; border: 2px solid var(--stone); border-radius: 8px; background: #fff; }
+.amount button { padding: 0 14px; border: 2px solid var(--stone); border-radius: 8px; background: none; }
+#summary { min-height: 46px; margin: 8px 0; font-size: 14px; color: var(--muted); }
+.go { display: block; width: 100%; padding: 13px; border: 0; border-radius: 8px; background: var(--bucket); color: #fff; font-size: 18px; font-weight: 700; text-align: center; text-decoration: none; }
+.go:hover { background: #ab2c20; }
+.go:disabled { background: #67728b; cursor: not-allowed; }
+.second { margin-top: 8px; background: var(--ink); }
+.second:hover { background: #2d3a60; }
+#result { font-size: 14px; }
+#result:not(:empty) { margin-top: 10px; }
+#realNote { margin-bottom: 12px; font-size: 15px; }
+.small { margin-top: 12px; font-size: 13px; color: var(--muted); }
+
+h2 { font-size: 16px; }
+h3 { font-size: 14px; margin-top: 16px; }
+.total { font-size: 14px; margin-bottom: 12px; }
+#total { font: 400 30px/1.2 var(--display); margin-right: 6px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-variant-numeric: tabular-nums; }
+dt { font-weight: 700; }
+dd { margin: 0; text-align: right; }
+dd small { display: block; color: var(--muted); }
+ul { list-style: none; max-height: 190px; overflow: auto; font-size: 14px; }
+li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.link { margin-top: 12px; padding: 4px 0; border: 0; background: none; text-decoration: underline; font-size: 14px; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 0 12px 32px; }
+  header { padding: 12px; gap: 10px 16px; }
+  .well { height: 420px; border-left-width: 10px; border-right-width: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { #bucket { transition: none; } }

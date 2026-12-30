@@ -11,3 +11,7 @@ A static website that lists all the tools in one place. There is no build step: 
 Category links appear once two categories are in use. Search and filters appear at four tools.
 
 The site name and contact email are at the top of `tools.js`. The page also has its name in the `<title>` and description in `index.html`, for search engines. The hero and the questions are in `index.html`.
+
+## Ewell
+
+`ewell/` is a separate static app, the BTC and ETH paper trading game. It is hosted as its own site at https://builtbench-ewell.onrender.com. Test its trading rules with `node --test ewell/core.test.js`.
