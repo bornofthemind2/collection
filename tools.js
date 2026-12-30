@@ -38,6 +38,16 @@ const TOOLS = [
     alt: 'Regalline Solutions quote page with project types and an estimated price range',
   },
   {
+    name: 'KJC Jobsite',
+    category: 'business',
+    status: 'live',
+    url: 'https://kjc-jobsite-app.onrender.com',
+    text: 'Job management for renovation and moving contractors. Quote a job, put it on the schedule, make the invoice and record the payment.',
+    facts: ['Estimates and invoices', 'Schedule and price book', 'Data stays on your device'],
+    image: 'img/kjc-jobsite.webp',
+    alt: 'KJC Jobsite dashboard filled with sample jobs and invoices',
+  },
+  {
     name: 'Ewell',
     category: 'money',
     status: 'live',
