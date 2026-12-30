@@ -2,7 +2,7 @@
 
 const SITE = {
   name: 'BuiltBench',
-  email: '',                   // add an address to show the contact section
+  email: '',                   // add an address and the contact button emails it instead of opening GitHub
 };
 
 // A category appears on the site once a tool uses it.
