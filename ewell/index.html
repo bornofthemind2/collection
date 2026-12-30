@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ewell: a ewe, a well, BTC and ETH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>EWELL</h1>
+  <div class="pick" role="group" aria-label="Coin">
+    <button data-asset="BTC" aria-pressed="true">BTC</button>
+    <button data-asset="ETH" aria-pressed="false">ETH</button>
+  </div>
+  <p class="price"><span id="price">…</span> <span id="change"></span></p>
+  <div class="pick" role="group" aria-label="Time range">
+    <button data-range="24h" aria-pressed="true">24h</button>
+    <button data-range="7d" aria-pressed="false">7d</button>
+    <button data-range="30d" aria-pressed="false">30d</button>
+  </div>
+</header>
+
+<main>
+  <section class="left" aria-label="Price">
+    <div class="well" id="well">
+      <p class="meme top" id="memeTop"></p>
+      <svg id="chart" role="img" aria-label="Price chart"></svg>
+      <p class="meme bottom" id="memeBottom"></p>
+      <div id="tip" hidden></div>
+    </div>
+    <p id="feed" role="status">Getting prices from Coinbase…</p>
+    <details><summary>Show prices as a table</summary><div class="scroll"><table><thead><tr><th>Time</th><th>Price</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+  </section>
+
+  <section class="right">
+    <form id="ticket" novalidate>
+      <div class="pick wide" role="group" aria-label="Money">
+        <button type="button" data-mode="paper" aria-pressed="true">Paper money</button>
+        <button type="button" data-mode="real" aria-pressed="false">Real money</button>
+      </div>
+      <div class="pick wide" role="group" aria-label="Side">
+        <button type="button" data-side="buy" aria-pressed="true">Buy</button>
+        <button type="button" data-side="sell" aria-pressed="false">Sell</button>
+      </div>
+
+      <div id="paper">
+        <label for="amount">Amount in dollars</label>
+        <div class="amount"><input id="amount" inputmode="decimal" autocomplete="off" placeholder="100.00" aria-describedby="summary"><button type="button" id="max">Max</button></div>
+        <p id="summary"></p>
+        <button class="go" id="submit">Buy BTC</button>
+        <p id="result" role="status"></p>
+      </div>
+
+      <div id="real" hidden>
+        <p id="realNote"></p>
+        <a class="go" id="uniswap" target="_blank" rel="noopener noreferrer"></a>
+        <a class="go second" id="coinbase" target="_blank" rel="noopener noreferrer"></a>
+        <p class="small">You enter the amount and approve the order there. Ewell never sees your keys, login or money, and real trades don't show up in the paper wallet. Prices can fall fast and you can lose everything you put in.</p>
+      </div>
+    </form>
+
+    <section aria-labelledby="walletTitle">
+      <h2 id="walletTitle">Paper wallet</h2>
+      <p class="total"><span id="total">…</span> <span id="pnl"></span></p>
+      <dl id="holdings"></dl>
+      <h3>Trades</h3>
+      <ul id="trades"></ul>
+      <button class="link" id="reset">Start over with $10,000</button>
+    </section>
+  </section>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
