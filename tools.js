@@ -1,7 +1,7 @@
 // Everything you edit to change the site is in this file.
 
 const SITE = {
-  name: 'Collection',          // guess: taken from the repository name
+  name: 'BuiltBench',
   email: '',                   // add an address to show the contact section
 };
 

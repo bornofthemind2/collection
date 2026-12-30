@@ -1,4 +1,4 @@
-# Collection
+# BuiltBench
 
 A static website that lists all the tools in one place. There is no build step: open `index.html`, or host the folder anywhere that serves static files.
 
