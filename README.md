@@ -10,7 +10,7 @@ A static website that lists all the tools in one place. There is no build step: 
 
 Category links appear once two categories are in use. Search and filters appear at four tools.
 
-The site name and contact email are at the top of `tools.js`. The page also has its name in the `<title>` and description in `index.html`, for search engines. The hero and the questions are in `index.html`.
+The site name and contact email are at the top of `tools.js`. Until an email is set, the contact button opens a new GitHub issue in this repository. The page also has its name in the `<title>` and description in `index.html`, for search engines. The hero and the questions are in `index.html`.
 
 ## Ewell
 

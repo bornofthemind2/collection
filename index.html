@@ -16,7 +16,14 @@
 <a class="skip" href="#tools">Skip to tools</a>
 <header>
   <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="10" height="10" rx="2"/><rect y="14" width="10" height="10" rx="2"/><rect x="14" y="14" width="10" height="10" rx="2"/><circle cx="19" cy="5" r="5"/></svg><span data-site="name">BuiltBench</span></a>
-  <nav aria-label="Main"><a href="#tools">Tools</a><a href="#questions">Questions</a><a href="#contact" data-contact hidden>Contact</a></nav>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    <a href="#tools">Tools</a>
+    <div class="drop"><button id="cats" type="button" aria-expanded="false" aria-controls="cat-links">Categories</button><div id="cat-links"></div></div>
+    <a href="#about">About</a>
+    <a href="#questions">Questions</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main id="top">
@@ -44,25 +51,33 @@
     <div id="list"><noscript><p><a href="https://loop-ready.onrender.com">Loop Ready</a>: an interview prep course for AI and software roles.</p></noscript></div>
   </section>
 
+  <section class="about" id="about">
+    <h2>About</h2>
+    <div>
+      <p class="lead"><span data-site="name">BuiltBench</span> is the home for web tools made by one independent builder.</p>
+      <p>Each tool does a specific job, such as preparing for an interview or running a contracting business. They have their own addresses, and this page brings them together so you can see what each one does before you open it. New tools are added when they are ready to use.</p>
+    </div>
+  </section>
+
   <section class="faq" id="questions">
     <h2>Questions</h2>
     <div>
-      <details open><summary>What will I find here?</summary><p>Web tools made by one person, grouped by what they help with. New ones are added here as they become ready to use.</p></details>
-      <details><summary>Do I need to install anything?</summary><p>No. Every tool marked live opens in your browser, on a computer or a phone.</p></details>
+      <details open><summary>Do I need to install anything?</summary><p>No. Every tool marked live opens in your browser, on a computer or a phone.</p></details>
       <details><summary>What does Loop Ready cover?</summary><p>Its 16 units cover language model foundations, agentic AI, AI at scale and the interview loop itself. You choose a track, a target level and a pace of 8, 16 or 24 weeks.</p></details>
       <details><summary>Who is Loop Ready for?</summary><p>Software engineers, engineering managers, and data and AI specialists preparing for mid-level to director interviews.</p></details>
       <details><summary>Are the Loop Ready mock interviews run by AI?</summary><p>AI coaching is locked with a password. Without it, each round runs as a timed self-assessment.</p></details>
+      <details><summary>Where does KJC Jobsite keep my records?</summary><p>In the browser you use it in. Records don't sync between devices, and clearing your browser data erases them, so download the CSV backups in Settings regularly.</p></details>
       <details><summary>Does Ewell trade real money?</summary><p>Not by itself. Trades in Ewell use paper money and stay in your browser. It also links to Coinbase and Uniswap, where any trade you make is real and you can lose what you put in.</p></details>
     </div>
   </section>
 
-  <section class="contact" id="contact" data-contact hidden>
-    <h2>Have a question or an idea for a tool?</h2>
-    <a class="btn" id="mail" href="#contact"></a>
+  <section class="contact" id="contact">
+    <div><h2>Contact</h2><p>Send a question, a problem you found or an idea for a tool.</p></div>
+    <a class="btn" id="mail" href="https://github.com/bornofthemind2/collection/issues/new">Post publicly on GitHub</a>
   </section>
 </main>
 
-<footer><span data-site="name">BuiltBench</span><nav aria-label="Footer"><a href="#tools">Tools</a><a href="#questions">Questions</a><a href="#top">Back to top</a></nav></footer>
+<footer><span data-site="name">BuiltBench</span><nav aria-label="Footer"><a href="#tools">Tools</a><a href="#about">About</a><a href="#questions">Questions</a><a href="#contact">Contact</a><a href="#top">Back to top</a></nav></footer>
 <script src="tools.js"></script>
 <script src="app.js"></script>
 </body>

@@ -2,7 +2,7 @@
 
 const SITE = {
   name: 'BuiltBench',
-  email: '',                   // add an address to show the contact section
+  email: '',                   // add an address and the contact button emails it instead of opening GitHub
 };
 
 // A category appears on the site once a tool uses it.
@@ -36,6 +36,16 @@ const TOOLS = [
     facts: ['Instant estimates', 'Online booking', 'Client and contractor logins'],
     image: 'img/regalline-quote.webp',
     alt: 'Regalline Solutions quote page with project types and an estimated price range',
+  },
+  {
+    name: 'KJC Jobsite',
+    category: 'business',
+    status: 'live',
+    url: 'https://kjc-jobsite-app.onrender.com',
+    text: 'Job management for renovation and moving contractors. Quote a job, put it on the schedule, make the invoice and record the payment.',
+    facts: ['Estimates and invoices', 'Schedule and price book', 'Data stays on your device'],
+    image: 'img/kjc-jobsite.webp',
+    alt: 'KJC Jobsite dashboard filled with sample jobs and invoices',
   },
   {
     name: 'Ewell',

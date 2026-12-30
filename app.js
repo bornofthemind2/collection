@@ -35,16 +35,34 @@
   for (const e of document.querySelectorAll('[data-site=name]')) e.textContent = SITE.name;
   document.title = SITE.name;
   if (SITE.email) {
-    for (const e of document.querySelectorAll('[data-contact]')) e.hidden = false;
     $('mail').href = `mailto:${SITE.email}`;
     $('mail').textContent = SITE.email;
   }
   if (used.length > 1) {
     $('pillars').hidden = false;
-    $('pillars').innerHTML = used.map(c => `<a href="#cat-${c.id}">${esc(c.name)}<span>${plural(inCat(c.id).length)}</span></a>`).join('');
-    // A category link must work even when a filter is hiding that category.
-    $('pillars').addEventListener('click', e => { if (e.target.closest('a')) { cat = ''; $('q').value = ''; draw(); } });
   }
+  for (const id of ['pillars', 'cat-links']) {
+    $(id).innerHTML = used.map(c => `<a href="#cat-${c.id}">${esc(c.name)}<span>${plural(inCat(c.id).length)}</span></a>`).join('');
+    // A category link must work even when a filter is hiding that category.
+    $(id).addEventListener('click', e => { if (e.target.closest('a')) { cat = ''; $('q').value = ''; draw(); } });
+  }
+
+  // The menu button is for phones, the categories button is for wider screens.
+  const toggles = [$('menu'), $('cats')];
+  const set = (b, open) => b.setAttribute('aria-expanded', open);
+  const isOpen = b => b.getAttribute('aria-expanded') === 'true';
+  for (const b of toggles) b.addEventListener('click', () => set(b, !isOpen(b)));
+  $('nav').addEventListener('click', e => { if (e.target.closest('a')) toggles.forEach(b => set(b, false)); });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('header')) set($('menu'), false);
+    if (!e.target.closest('.drop')) set($('cats'), false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = toggles.filter(isOpen);
+    open.forEach(b => set(b, false));
+    if (open.length) open.find(b => b.offsetParent)?.focus();
+  });
   $('find').hidden = TOOLS.length < SEARCH_FROM;
   $('chips').innerHTML = [{ id: '', name: 'All' }, ...used].map(c => `<button type="button" data-cat="${c.id}">${esc(c.name)}</button>`).join('');
   $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.cat; draw(); } });
